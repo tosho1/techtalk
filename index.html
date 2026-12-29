@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit the width of a phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Blog</title>
+  <meta name="description" content="Simple notes on learning to build websites with HTML, CSS and JavaScript.">
+  <!-- Connects this page to the shared stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Lets keyboard users jump past the menu. Hidden until focused. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="index.html">My Blog</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+          <!-- aria-current marks the page you are on -->
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="posts.html">All posts</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN: the part that changes from page to page -->
+  <main id="main" class="container">
+
+    <section class="intro">
+      <h1>Learning to build websites, one page at a time</h1>
+      <p>Welcome! I write short, simple posts about HTML, CSS and JavaScript as I learn them.</p>
+      <a class="button" href="posts.html">Read all posts</a>
+    </section>
+
+    <section aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Latest posts</h2>
+
+      <div class="post-list">
+        <article class="post-card">
+          <time datetime="2026-12-28">28 December 2026</time>
+          <h3><a href="posts/javascript-first-steps.html">JavaScript: my first steps</a></h3>
+          <p>What JavaScript does on a page, and how to make a button respond to a click.</p>
+        </article>
+
+        <article class="post-card">
+          <time datetime="2026-12-21">21 December 2026</time>
+          <h3><a href="posts/css-basics.html">CSS basics that make a big difference</a></h3>
+          <p>Spacing, font size and colour: three small changes that make any page easier to read.</p>
+        </article>
+
+        <article class="post-card">
+          <time datetime="2026-12-14">14 December 2026</time>
+          <h3><a href="posts/my-first-website.html">How I made my first website</a></h3>
+          <p>You need less than you think: one folder, one HTML file and a web browser.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 My Blog. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
