@@ -1,0 +1,5 @@
+<!-- TechTalk icon: a green speech bubble ("talk") with a white T ("tech") -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#0b6e69" d="M14 4h36a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H32L18 62V50h-4A10 10 0 0 1 4 40V14A10 10 0 0 1 14 4z"/>
+  <path fill="#ffffff" d="M17 14h30v8H36v20h-8V22H17z"/>
+</svg>
