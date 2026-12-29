@@ -7,6 +7,8 @@
   <title>TechTalk</title>
   <meta name="description" content="Simple notes on learning to build websites with HTML, CSS and JavaScript.">
   <!-- Connects this page to the shared stylesheet -->
+  <!-- No "defer" here: it picks light or dark before the page is drawn -->
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -28,6 +30,11 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      <!-- style.css shows only the label that fits the current mode -->
+      <button class="theme-button" type="button" aria-label="Switch between light and dark mode">
+        <span class="show-in-light">🌙 Dark</span>
+        <span class="show-in-dark">☀️ Light</span>
+      </button>
     </div>
   </header>
 

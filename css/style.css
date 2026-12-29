@@ -9,8 +9,27 @@
   --soft: #f4f6f8;
   --border: #d9e0e6;
   --accent: #0b6e69;
-  --accent-dark: #084f4b;
+  --accent-hover: #084f4b;
   --error: #b42318;
+  --on-accent: #ffffff; /* text on top of the green buttons */
+  --shadow: rgba(31, 41, 51, 0.12);
+  color-scheme: light; /* tells the browser how to draw scrollbars and form parts */
+}
+
+/* Dark mode: the same names with different colours.
+   js/theme.js adds data-theme="dark" to the <html> element. */
+[data-theme="dark"] {
+  --text: #e6ebef;
+  --muted: #a9b6c2;
+  --background: #12191f;
+  --soft: #1c262e;
+  --border: #33414c;
+  --accent: #4fc3b8; /* a lighter green, so it is readable on dark */
+  --accent-hover: #86dcd3;
+  --error: #ff9c92;
+  --on-accent: #0d2523;
+  --shadow: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
 }
 
 /* ---------- 2. Basics ---------- */
@@ -59,7 +78,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-dark);
+  color: var(--accent-hover);
 }
 
 /* A clear outline for people who use the keyboard */
@@ -99,12 +118,22 @@ main {
   border-bottom: 1px solid var(--border);
 }
 
+/* Phones: name and button on the first row, menu on the second */
 .header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
   padding-top: 1rem;
   padding-bottom: 0.5rem;
 }
 
+.header-inner nav {
+  grid-row: 2;
+  grid-column: 1 / -1; /* the full width */
+}
+
 .site-name {
+  justify-self: start;
   font-size: 1.375rem;
   font-weight: 700;
   color: var(--text);
@@ -140,6 +169,34 @@ main {
   font-weight: 600;
 }
 
+/* The light and dark button. Hidden unless js/theme.js has run. */
+.theme-button {
+  display: none;
+  min-height: 2.75rem; /* easy to tap */
+  padding: 0 0.875rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+[data-theme] .theme-button {
+  display: block;
+}
+
+.theme-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-theme="light"] .show-in-dark,
+[data-theme="dark"] .show-in-light {
+  display: none;
+}
+
 /* ---------- 5. Home and All posts pages ---------- */
 .intro {
   max-width: 42rem;
@@ -157,14 +214,14 @@ main {
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
 }
 
 .button:hover {
-  background: var(--accent-dark);
-  color: #ffffff;
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 .post-list {
@@ -185,7 +242,7 @@ main {
   .post-card:hover {
     transform: translateY(-4px);
     border-color: var(--accent);
-    box-shadow: 0 8px 20px rgba(31, 41, 51, 0.12);
+    box-shadow: 0 8px 20px var(--shadow);
   }
 }
 
@@ -336,7 +393,7 @@ button.button {
 .form-status {
   margin-top: 1rem;
   font-weight: 600;
-  color: var(--accent-dark);
+  color: var(--accent-hover);
 }
 
 /* ---------- 8. Footer ---------- */
@@ -357,11 +414,16 @@ button.button {
     font-size: 2.75rem;
   }
 
+  /* Name, menu and button all on one row */
   .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    grid-template-columns: 1fr auto auto;
+    column-gap: 2rem;
     padding-bottom: 1rem;
+  }
+
+  .header-inner nav {
+    grid-row: 1;
+    grid-column: 2;
   }
 
   .menu {
