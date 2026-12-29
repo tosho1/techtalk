@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I made my first website | My Blog</title>
+  <meta name="description" content="You need less than you think: one folder, one HTML file and a web browser.">
+  <!-- This file is inside the posts folder, so ../ means "go up one folder" -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">My Blog</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+          <li><a href="../index.html">Home</a></li>
+          <!-- "true" means this post belongs to the All posts section -->
+          <li><a href="../posts.html" aria-current="true">All posts</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>How I made my first website</h1>
+      <time datetime="2026-12-14">14 December 2026</time>
+
+      <p>I used to think making a website needed special software. It doesn't. You need a folder, a text editor and the web browser you already have.</p>
+
+      <p>Start by making a new folder. Inside it, create a file called <code>index.html</code>. The ending <code>.html</code> tells your computer that this file is a web page.</p>
+
+      <p>HTML uses tags to describe each piece of a page. Most tags come in pairs: one opens and one closes, with your words in between. Here is a small but complete page:</p>
+
+      <pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My first page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello!&lt;/h1&gt;
+    &lt;p&gt;This is my first website.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <p>The <code>head</code> holds information about the page, such as the title on the browser tab. The <code>body</code> holds everything your visitors see. An <code>h1</code> is the main heading, and a <code>p</code> is a paragraph.</p>
+
+      <p>Save the file and double-click it to open it in your browser. Then change some words, save again and refresh the page. That simple loop of edit, save and refresh is how you will build everything else.</p>
+
+      <a class="back-link" href="../posts.html">&larr; Back to all posts</a>
+    </article>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 My Blog. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

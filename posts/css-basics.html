@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS basics that make a big difference | My Blog</title>
+  <meta name="description" content="Spacing, font size and colour: three small changes that make any page easier to read.">
+  <!-- This file is inside the posts folder, so ../ means "go up one folder" -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">My Blog</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+          <li><a href="../index.html">Home</a></li>
+          <!-- "true" means this post belongs to the All posts section -->
+          <li><a href="../posts.html" aria-current="true">All posts</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>CSS basics that make a big difference</h1>
+      <time datetime="2026-12-21">21 December 2026</time>
+
+      <p>HTML gives a page its content, and CSS controls how that content looks. You don't need to learn all of CSS to make a page pleasant to read. Three small changes do most of the work.</p>
+
+      <p>A CSS rule has two parts. First you say what you want to style, such as <code>body</code> for the whole page. Then, inside curly brackets, you list what should change:</p>
+
+      <pre tabindex="0"><code>body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #222222;
+}</code></pre>
+
+      <p>The first change is spacing. <code>max-width</code> stops lines of text getting too long, and <code>margin: 0 auto</code> puts the page in the centre. <code>padding</code> keeps the words away from the edge of the screen.</p>
+
+      <p>The second change is text size. Browsers usually start at 16px, and going up to 18px can feel more comfortable. <code>line-height</code> adds room between the lines, so your eyes don't lose their place.</p>
+
+      <p>The third change is colour. Dark text on a light background is easy to read, while pale grey text is hard work. Try changing one value at a time and refreshing the page, so you can see exactly what each line does.</p>
+
+      <a class="back-link" href="../posts.html">&larr; Back to all posts</a>
+    </article>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 My Blog. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

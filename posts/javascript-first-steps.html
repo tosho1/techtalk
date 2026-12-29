@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript: my first steps | My Blog</title>
+  <meta name="description" content="What JavaScript does on a page, and how to make a button respond to a click.">
+  <!-- This file is inside the posts folder, so ../ means "go up one folder" -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">My Blog</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+          <li><a href="../index.html">Home</a></li>
+          <!-- "true" means this post belongs to the All posts section -->
+          <li><a href="../posts.html" aria-current="true">All posts</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>JavaScript: my first steps</h1>
+      <time datetime="2026-12-28">28 December 2026</time>
+
+      <p>HTML is the content of a page and CSS is the style. JavaScript is what lets the page react. It can open a menu, check a form or change some text when you click a button.</p>
+
+      <p>My first project was one button that changes a message. The HTML and the JavaScript can sit together in the <code>body</code> of a page, like this:</p>
+
+      <pre tabindex="0"><code>&lt;p id="message"&gt;Hello!&lt;/p&gt;
+&lt;button id="my-button"&gt;Click me&lt;/button&gt;
+
+&lt;script&gt;
+  const message = document.querySelector("#message");
+  const button = document.querySelector("#my-button");
+
+  button.addEventListener("click", function () {
+    message.textContent = "You clicked the button!";
+  });
+&lt;/script&gt;</code></pre>
+
+      <p>The first two lines of the script find things on the page. <code>querySelector</code> looks for an element, and the <code>#</code> means "find it by its id". We save each one with a name so we can use it later.</p>
+
+      <p>Next, <code>addEventListener</code> tells the button to wait for a click. When the click happens, the code inside the function runs and changes the text of the message.</p>
+
+      <p>If nothing happens when you click, don't worry. Check that each id is spelled the same in both places, because one wrong letter is enough to break it. Your browser's console, found in its developer tools, will often tell you what went wrong.</p>
+
+      <a class="back-link" href="../posts.html">&larr; Back to all posts</a>
+    </article>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 My Blog. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

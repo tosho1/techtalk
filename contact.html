@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | My Blog</title>
+  <meta name="description" content="The contact page for My Blog.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- "defer" runs the script after the page's HTML has been read -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="index.html">My Blog</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="posts.html">All posts</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="narrow">
+
+      <div class="page-heading">
+        <h1>Contact</h1>
+        <p>This is a demo form for now. Please fill in all three fields to try it.</p>
+      </div>
+
+      <!-- "novalidate" turns off the browser's own error pop-ups,
+           so our JavaScript can show friendlier messages -->
+      <form id="contact-form" novalidate>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <!-- Empty until JavaScript puts an error message here -->
+          <p class="error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+
+        <button class="button" type="submit">Send message</button>
+
+        <!-- role="status" makes screen readers read this out when it changes -->
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 My Blog. Built with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
